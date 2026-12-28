@@ -24,14 +24,22 @@
 
 ## 原理
 
-手表系统里本来就有中国版流程，由系统标志 `cn.google` 控制。脚本只改 `system` 分区里的两处文字：
+**为什么手机不需要完整的谷歌服务：** 国际版配对依赖手机上谷歌服务里的手表连接模块。国行手机带有区域标志，这个模块检测到后会自动停用，所以装了谷歌服务也可能配不上。Wear OS 中国版应用自带一套连接通道，不依赖这个模块，但它只接受中国版身份的手表。
+
+**手表要改什么：** 手表系统里本来就有中国版流程，由系统标志 `cn.google` 控制。脚本只改 `system` 分区里的两处文字：
 
 1. 在 `/system/etc/sysconfig/clockwork.xml` 中加入 `cn.google` 和 `com.google.android.feature.services_updater`。
-2. 在 `/system/etc/prop.default` 中注释掉 `ro.oem.companion_package` 和 `ro.oem.companion_digest`。它们指定手表只用 Mobvoi Health 配对。
+2. 在 `/system/etc/prop.default` 中注释掉 `ro.oem.companion_package` 和 `ro.oem.companion_digest`。它们指定手表用 Mobvoi Health 配对。去掉后，手表改认默认的 Wear OS 应用，配套数据也不再发给 Mobvoi Health。
 
 首次开机时，系统按标志写入“中国版身份”，手机应用会检查它。所以**刷入后必须恢复出厂，配对才会生效**。
 
 修改是原位等长的，不增删文件，不改任何应用，也不改其他分区。与原版 `system` 相比只有 162 个字节不同。
+
+**依据：**
+
+- **代码分析：** 标志、属性和身份检查的作用，来自对手表固件和手机应用的分析。
+- **推断：** 手机端模块自动停用，是根据手表里同一产品的代码推断的，没有逐个机型验证。
+- **实测：** 同样的改动在一块手表上配对成功，用的是另一个 261212 衍生版本，见“测试情况”。
 
 ## 会失去什么
 

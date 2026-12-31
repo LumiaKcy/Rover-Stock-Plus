@@ -126,3 +126,21 @@ These four previews show development builds and test notifications. The emulator
 **Media controls** · The idle screen on the left is from a physical watch. The center and right views simulate playback and pause.
 
 ![媒体播放器的空闲、播放和暂停三种状态 / Media playback controls](docs/screenshots/media-player.png)
+
+## 修改与二次开发 · Modification & Contributions
+
+欢迎在 [Apache-2.0](patches/flash-261231-r4/LICENSE) 许可范围内 Fork、修改、移植、翻译和重新发布本项目采用该许可的开源组件。
+
+- 欢迎提交 Pull Request，尤其是英文及其他语言的本地化适配、问题修复和新功能。
+- 重新发布时，请附上许可文本，保留适用的原作者署名和版权声明，并在修改过的文件中明确标注改动。
+- 请清楚标明第三方修改版，避免让用户误以为是本项目的官方发布。
+- 第三方固件、应用和素材的权利归各自权利人所有。本说明不授予这些内容的修改或再分发权限。
+
+**Modifications and contributions are welcome!**
+
+Feel free to fork, modify, port, translate and redistribute the project's open-source components covered by the [Apache License 2.0](patches/flash-261231-r4/LICENSE) under its terms.
+
+- We welcome pull requests, especially for English and other language translations, bug fixes and new features.
+- When redistributing, include a copy of the license, retain applicable attribution and copyright notices, and clearly mark the changes in each modified file.
+- Label unofficial builds clearly so users can distinguish them from official project releases.
+- Rights to third-party firmware, applications and assets remain with their respective owners. This notice grants no permission to modify or redistribute those materials.
